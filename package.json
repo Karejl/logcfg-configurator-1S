@@ -1,0 +1,72 @@
+{
+  "name": "logcfg-configurator-electron",
+  "version": "1.0.0",
+  "description": "Визуальный конфигуратор logcfg.xml для технологического журнала 1С:Предприятие",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:dir": "electron-builder --dir",
+    "test": "echo \"No tests yet\""
+  },
+  "keywords": [
+    "1C",
+    "logcfg",
+    "tech-log",
+    "electron",
+    "configurator"
+  ],
+  "author": {
+    "name": "Новоженин Константин Павлович",
+    "email": "dev1c.kpn@gmail.com"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.0"
+  },
+  "build": {
+    "appId": "com.logcfg.configurator",
+    "productName": "Logcfg Configurator",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "renderer.js",
+      "styles.css",
+      "assets/**/*"
+    ],
+    "win": {
+      "icon": "assets/xml.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "assets/xml.ico",
+      "uninstallerIcon": "assets/xml.ico",
+      "installerHeaderIcon": "assets/xml.ico",
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Logcfg Configurator"
+    },
+    "linux": {
+      "icon": "assets/xml.ico",
+      "target": [
+        "AppImage"
+      ]
+    },
+    "mac": {
+      "icon": "assets/xml.ico",
+      "target": [
+        "dmg"
+      ]
+    }
+  }
+}
