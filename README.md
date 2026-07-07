@@ -20,6 +20,18 @@
 
 ---
 
+## Интерфейс
+
+<p align="center">
+  <img src="pic1.png" alt="Главный экран" width="100%">
+</p>
+
+<p align="center">
+  <img src="pic2.png" alt="Генерация XML" width="100%">
+</p>
+
+---
+
 ## Возможности
 
 - Полная поддержка спецификации `logcfg.xml` для 1С:Предприятие 8.3

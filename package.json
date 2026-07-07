@@ -6,6 +6,7 @@
   "scripts": {
     "start": "electron .",
     "build": "electron-builder",
+    "build:portable": "electron-builder --win portable",
     "build:dir": "electron-builder --dir",
     "test": "echo \"No tests yet\""
   },
@@ -42,16 +43,20 @@
     "win": {
       "icon": "assets/xml.ico",
       "target": [
-        "nsis",
-        "portable"
-      ]
+        {
+          "target": "nsis",
+          "arch": ["x64", "ia32"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64", "ia32"]
+        }
+      ],
+      "signAndEditExecutable": false
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "installerIcon": "assets/xml.ico",
-      "uninstallerIcon": "assets/xml.ico",
-      "installerHeaderIcon": "assets/xml.ico",
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "Logcfg Configurator"
